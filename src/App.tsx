@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
 import CountryDetails from './components/CountryDetails';
-import type { Country } from './interfaces';
+import type { Country, CountryInfo } from './interfaces';
 
 const URL = 'https://countries.dev/countries?fields=name,alpha3Code';
 
 const App = () => {
     const [countries, setCountries] = useState<Country[]>([]);
     const [countryCode, setCountryCode] = useState('');
+    const [country, setCountry] = useState<CountryInfo>();
 
     useEffect(() => {
         const countryAPI = async () => {
             try {
                 const response = await fetch(URL);
-
                 if (!response.ok) {
                     throw new Error('Ошибка загрузки стран');
                 }
@@ -26,6 +26,29 @@ const App = () => {
 
         void countryAPI();
     }, []);
+
+    useEffect(() => {
+        if (!countryCode) return;
+
+        const fetchCountry = async () => {
+            try {
+                const response = await fetch(
+                    `https://countries.dev/alpha/${countryCode}`
+                );
+
+                if (!response.ok) {
+                    throw new Error('Ошибка загрузки страны');
+                }
+
+                const data: CountryInfo = await response.json();
+                setCountry(data);
+            } catch (error) {
+                console.error(error);
+            }
+        };
+
+        void fetchCountry();
+    }, [countryCode]);
 
     return (
         <main>
@@ -43,7 +66,7 @@ const App = () => {
                     ))}
                 </ul>
             </div>
-            <CountryDetails/>
+            <CountryDetails country={ country } />
         </main>
     );
 };
