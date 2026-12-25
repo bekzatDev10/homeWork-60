@@ -1,8 +1,22 @@
-const CountryList = () => {
+import type { Country } from '../interfaces';
+
+interface CountryListProps {
+    countries: Country[];
+}
+
+const CountryList = ({ countries }: CountryListProps) => {
     return (
-        <div>
+        <section>
             <h2>Список стран</h2>
-        </div>
+            <ul>
+                {countries.map((country) => (
+                    <li
+                        key={country.alpha3Code}>
+                        {country.name}
+                    </li>
+                ))}
+            </ul>
+        </section>
     );
 };
 
