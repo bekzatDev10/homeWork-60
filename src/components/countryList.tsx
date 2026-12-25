@@ -2,6 +2,8 @@ import type { Country } from '../interfaces';
 
 interface CountryListProps {
     countries: Country[];
+    countryCode: string;
+    onSelect: (code: string) => void;
 }
 
 const CountryList = ({ countries }: CountryListProps) => {
