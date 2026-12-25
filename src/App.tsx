@@ -66,7 +66,9 @@ const App = () => {
                     ))}
                 </ul>
             </div>
-            <CountryDetails country={ country } />
+            <CountryDetails
+                country={ country }
+                countries={ countries } />
         </main>
     );
 };
